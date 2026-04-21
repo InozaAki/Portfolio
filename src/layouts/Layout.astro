@@ -13,14 +13,61 @@ import Contact from '../components/Contact.astro';
 		<link rel="icon" type="image/svg+xml" href="/favicon.png" />
 		<link rel="stylesheet" href="/styles/global.css" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Axel Espinosa - Dev</title>
+		<meta name="description" content="Backend-focused Full Stack Developer building calm, structured and scalable systems." />
+		<title>Axel Espinosa | Backend-focused Full Stack Developer</title>
 	</head>
 	<body>
-		<Header />
-		<Welcome />
-		<AboutMe />
-		<Projects />
-		<Contact />
+		<div class="ambient-bg" aria-hidden="true">
+			<span class="orb orb-a"></span>
+			<span class="orb orb-b"></span>
+			<span class="orb orb-c"></span>
+		</div>
+		<main class="page-content">
+			<Header />
+			<Welcome />
+			<AboutMe />
+			<Projects />
+			<Contact />
+		</main>
+		<script is:inline>
+			const sectionIds = ['home', 'about', 'projects', 'contact'];
+			const sections = sectionIds
+				.map((id) => document.getElementById(id))
+				.filter(Boolean);
+
+			const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			sections.forEach((section) => {
+				section.classList.add('section-reveal');
+				const children = Array.from(section.children);
+				children.forEach((child, index) => {
+					child.classList.add('reveal-item');
+					child.style.setProperty('--reveal-delay', `${index * 90}ms`);
+				});
+			});
+
+			if (!prefersReducedMotion) {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add('is-visible');
+								observer.unobserve(entry.target);
+							}
+						});
+					},
+					{
+						root: null,
+						threshold: 0.18,
+						rootMargin: '0px 0px -8% 0px'
+					}
+				);
+
+				sections.forEach((section) => observer.observe(section));
+			} else {
+				sections.forEach((section) => section.classList.add('is-visible'));
+			}
+		</script>
 	</body>
 </html>
 
@@ -38,5 +85,106 @@ import Contact from '../components/Contact.astro';
 		background-color: var(--color-primary);
         font-family: 'Mulish-Regular', sans-serif;
 		scrollbar-width: none;
+	}
+
+	.page-content {
+		position: relative;
+		z-index: 1;
+	}
+
+	.section-reveal {
+		opacity: 0;
+		transform: translateY(36px);
+		transition: opacity 0.8s ease, transform 0.8s ease;
+		will-change: opacity, transform;
+	}
+
+	.section-reveal .reveal-item {
+		opacity: 0;
+		transform: translateY(18px);
+		transition: opacity 0.6s ease, transform 0.6s ease;
+		transition-delay: var(--reveal-delay, 0ms);
+	}
+
+	.section-reveal.is-visible {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.section-reveal.is-visible .reveal-item {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.ambient-bg {
+		position: fixed;
+		inset: -15% -10% -10% -10%;
+		z-index: 0;
+		pointer-events: none;
+		overflow: hidden;
+	}
+
+	.orb {
+		position: absolute;
+		border-radius: 999px;
+		filter: blur(42px);
+		opacity: 0.35;
+	}
+
+	.orb-a {
+		width: min(42vw, 560px);
+		height: min(42vw, 560px);
+		left: -7%;
+		top: 8%;
+		background: color-mix(in srgb, var(--color-overlay) 80%, transparent);
+		animation: driftA 14s ease-in-out infinite alternate;
+	}
+
+	.orb-b {
+		width: min(36vw, 500px);
+		height: min(36vw, 500px);
+		right: -8%;
+		top: 38%;
+		background: color-mix(in srgb, var(--color-highlight-medium) 80%, transparent);
+		animation: driftB 18s ease-in-out infinite alternate;
+	}
+
+	.orb-c {
+		width: min(30vw, 420px);
+		height: min(30vw, 420px);
+		left: 45%;
+		bottom: -12%;
+		background: color-mix(in srgb, var(--color-secondary) 85%, transparent);
+		animation: driftC 16s ease-in-out infinite alternate;
+	}
+
+	@keyframes driftA {
+		from { transform: translate3d(0, 0, 0) scale(1); }
+		to { transform: translate3d(8%, -5%, 0) scale(1.1); }
+	}
+
+	@keyframes driftB {
+		from { transform: translate3d(0, 0, 0) scale(1); }
+		to { transform: translate3d(-10%, 7%, 0) scale(1.05); }
+	}
+
+	@keyframes driftC {
+		from { transform: translate3d(0, 0, 0) scale(1); }
+		to { transform: translate3d(-7%, -9%, 0) scale(1.08); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.section-reveal,
+		.section-reveal .reveal-item {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+
+		.orb-a,
+		.orb-b,
+		.orb-c {
+			animation: none;
+		}
 	}
 </style>

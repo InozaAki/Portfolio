@@ -4,27 +4,35 @@ import Footer from "./Footer.astro"
 ---
 <div class="contact-container h-screen min-h-screen flex flex-col" id="contact">
     <h2 class="contact-title shadow-lg rounded">Contact</h2>
-    <div class="contact-content flex-1 flex flex-col items-center justify-center gap-30">
-        <div class="contact-text">
-            <p class="text-lg text-center">
-                If you would like to get in touch, please do not hesitate to do so by email 
-                or by any of the other means listed, I will respond as soon as possible. 
-            </p>
-        </div>
-        <div class="contact-links flex items-center justify-center flex-col p-5">
-            <a class="contact-btn flex gap-1 items-center" href="mailto:axelespinoza887@gmail.com">
-                <Image src="/images/contact/mail.svg" loading={"lazy"} alt="Email Icon" width={25} height={25}></Image>
-                <span>Email</span>
-            </a>
-            <a class="contact-btn flex gap-1 items-center" href="https://wa.link/yag80h">
-                <Image src="/images/contact/phone.svg" loading={"lazy"} alt="Phone Icon" width={25} height={25}></Image>
-                <span>WhatsApp</span>
-            </a>
-    
-            <a class="contact-btn flex gap-1 items-center" href="https://www.linkedin.com/in/axel-antonio-espinosa-espinoza-564035264/">
-                <Image src="/images/contact/linkedin.svg" loading={"lazy"} alt="LinkedIn Icon" width={25} height={25}></Image>
-                <span>LinkedIn</span>
-            </a>
+    <div class="contact-content flex-1">
+        <div class="contact-shell">
+            <div class="contact-intro shadow-lg">
+                <p class="eyebrow">Open for collaborations</p>
+                <h3>Lets turn ideas into systems that last.</h3>
+                <p class="text-lg">
+                    If you are building something useful and need a backend-focused developer, I would love to hear about it.
+                </p>
+                <p class="location">Guadalajara, Jalisco, MX</p>
+            </div>
+
+            <div class="contact-links">
+                <a class="contact-btn flex gap-2 items-center" href="mailto:axelespinoza887@gmail.com">
+                    <Image src="/images/contact/mail.svg" loading={"lazy"} alt="Email Icon" width={25} height={25}></Image>
+                    <span>Email</span>
+                </a>
+                <a class="contact-btn flex gap-2 items-center" href="https://discordapp.com/users/843290256890396712" target="_blank" rel="noopener noreferrer">
+                    <Image src="/images/contact/phone.svg" loading={"lazy"} alt="Discord Icon" width={25} height={25}></Image>
+                    <span>Discord</span>
+                </a>
+                <a class="contact-btn flex gap-2 items-center" href="https://www.linkedin.com/in/axel-antonio-espinosa-espinoza-564035264/" target="_blank" rel="noopener noreferrer">
+                    <Image src="/images/contact/linkedin.svg" loading={"lazy"} alt="LinkedIn Icon" width={25} height={25}></Image>
+                    <span>LinkedIn</span>
+                </a>
+                <a class="contact-btn flex gap-2 items-center" href="https://github.com/InozaAki" target="_blank" rel="noopener noreferrer">
+                    <Image src="/images/github.svg" loading={"lazy"} alt="GitHub Icon" width={25} height={25}></Image>
+                    <span>GitHub</span>
+                </a>
+            </div>
         </div>
     </div>
     
@@ -37,32 +45,83 @@ import Footer from "./Footer.astro"
     .contact-title{
         text-align: center;
         background-color: var(--color-overlay);
+        padding: 0.35rem 1rem;
+        margin-bottom: 1rem;
     }
     .contact-container {
         padding: 20px;
         color: var(--color-text);
-        height: 100vh;
         min-height: 100vh;
+        background:
+            radial-gradient(circle at 8% 85%, color-mix(in srgb, var(--color-highlight-medium) 65%, transparent) 0%, transparent 40%);
     }
-    .contact-container h2 {
-        font-size: 2rem;
-        margin-bottom: 10px;
+    .contact-shell {
+        max-width: 980px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        align-items: stretch;
+        min-height: 60vh;
     }
-    .contact-btn{
+    .contact-intro,
+    .contact-links {
+        background-color: color-mix(in srgb, var(--color-secondary) 86%, transparent);
+        border: 1px solid var(--color-highlight-medium);
+        border-radius: 14px;
+        padding: 1.1rem;
+    }
+    .contact-intro {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--color-subtle);
+        font-size: 0.72rem;
+        margin-bottom: 0.5rem;
+    }
+    .contact-intro h3 {
+        margin: 0;
+        margin-bottom: 0.7rem;
+        font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+        line-height: 1.2;
+    }
+    .location {
+        color: var(--color-subtle);
+        margin-top: 0.4rem;
+    }
+    .contact-links {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+        align-content: center;
+    }
+    .contact-btn {
         background-color: var(--color-overlay);
-        padding: 10px 20px;
-        border-radius: 5px;
+        padding: 0.75rem 1rem;
+        border-radius: 999px;
         border: none;
         text-decoration: none;
-        margin-top: 10px;
+        color: var(--color-text);
+        min-width: 210px;
+        justify-content: center;
+        border: 1px solid transparent;
+        transition: all 0.2s ease-in-out;
     }
     .contact-btn:hover {
         background-color: var(--color-highlight-light);
-        font-weight: bold;
         transform: translateY(-2px);
-        transition: all 0.2s ease-in-out;
+        border-color: var(--color-subtle);
     }
-    .footer{
-    
+    @media (max-width: 850px) {
+        .contact-shell {
+            grid-template-columns: 1fr;
+        }
+        .contact-btn {
+            min-width: 100%;
+        }
     }
 </style>
