@@ -2,8 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-
-:root{
+:root {
     --color-primary: #232136;
     --color-secondary: #2a273f;
     --color-overlay: #393552;
@@ -12,16 +11,67 @@
     --color-highlight-high: #2a283e;
     --color-highlight-medium: #44415a;
     --color-highlight-light: #56526e;
+
+    --color-accent-iris: #c4a7e7;
+    --color-accent-foam: #9ccfd8;
+    --color-accent-rose: #ea9a97;
 }
 
 @font-face {
     font-family: 'Mulish-Regular';
-    src: url('/fonts/Mulish-Regular.woff' ) format('woff');
+    src: url('/fonts/Mulish-Regular.woff') format('woff');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
 
-*{
+*,
+*::before,
+*::after {
     box-sizing: border-box;
+}
+
+html {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    font-family: 'Mulish-Regular', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-highlight-medium) var(--color-primary);
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    overflow-x: hidden;
+}
+
+::selection {
+    background-color: color-mix(in srgb, var(--color-accent-iris) 35%, transparent);
+    color: var(--color-text);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent-iris);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-highlight-medium);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-highlight-light);
 }

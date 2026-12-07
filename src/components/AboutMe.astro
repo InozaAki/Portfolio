@@ -11,29 +11,78 @@ import Card from './Card.astro';
             <p class="eyebrow">Backend-first mindset</p>
             <h3 class="story-title">I design systems that stay calm as they grow.</h3>
             <p class="about-text text-lg">
-                My core work happens in Java and Spring Boot, where I build REST APIs, modular backends, and microservices
-                meant for real-world use, not just demos.
+                My core work happens in Java and Spring Boot, where I build REST APIs, modular monoliths with
+                <strong>Spring Modulith</strong>, and microservices meant for real-world use, not just demos.
             </p>
             <p class="about-text text-lg">
-                I enjoy turning complex business ideas into clear architecture and maintainable code.
-                <span class="highlighted-text font-bold">Slow progress is still progress.</span>
+                I enjoy turning complex business ideas into clear architecture and maintainable code—fueled by caffeine-free herbal tea.
+                <span class="highlighted-text font-bold">Time waits for no one, so build architectures that last.</span>
             </p>
         </article>
 
         <aside class="about-highlights shadow-lg">
             <h3>What defines my work</h3>
             <ul>
-                <li>Clear boundaries and modular design</li>
+                <li>Strict domain boundaries with Spring Modulith</li>
                 <li>Scalable architecture with practical trade-offs</li>
-                <li>Maintenance-first decisions for long-term projects</li>
+                <li>Safe refactoring & maintenance-first decisions</li>
+                <li>Security & data privacy by design</li>
             </ul>
             <div class="focus-pills">
-                <span>Java</span>
+                <span>Java 21</span>
                 <span>Spring Boot</span>
-                <span>REST APIs</span>
-                <span>Microservices</span>
+                <span>Spring Modulith</span>
+                <span>Docker</span>
+                <span>PostgreSQL</span>
             </div>
         </aside>
+    </div>
+
+    <div class="books-container mt-6">
+        <h3 class="section-title text-center">Engineering Shelf</h3>
+        <div class="books-grid">
+            <article class="book-card shadow-lg">
+                <div class="book-meta">
+                    <span class="book-year">1994</span>
+                    <span class="book-tag">Architecture & OOP</span>
+                </div>
+                <h4>Design Patterns: Elements of Reusable Object-Oriented Software</h4>
+                <p class="book-author">Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides</p>
+                <p class="book-desc">
+                    Core structural, creational, and behavioral blueprints for decoupling modules and building flexible systems without over-engineering.
+                </p>
+            </article>
+
+            <article class="book-card shadow-lg">
+                <div class="book-meta">
+                    <span class="book-year">2018</span>
+                    <span class="book-tag">Code Quality</span>
+                </div>
+                <h4>Refactoring: Improving the Design of Existing Code</h4>
+                <p class="book-author">Martin Fowler, with Kent Beck</p>
+                <p class="book-desc">
+                    The guide to transforming code through safe, rapid steps—vital to keeping systems cheap, clean, and easy to modify for future needs.
+                </p>
+            </article>
+        </div>
+    </div>
+
+    <div class="certs-container mt-6">
+        <h3 class="section-title text-center">Certifications & Badges</h3>
+        <div class="certs-grid">
+            <div class="cert-pill shadow-lg">
+                <span class="cert-title">Data Privacy Fundamentals</span>
+                <span class="cert-issuer">Privacy & Compliance</span>
+            </div>
+            <div class="cert-pill shadow-lg">
+                <span class="cert-title">Introduction to Cybersecurity</span>
+                <span class="cert-issuer">Security Foundations</span>
+            </div>
+            <div class="cert-pill shadow-lg">
+                <span class="cert-title">Docker Essentials</span>
+                <span class="cert-issuer">Containers & Deployment</span>
+            </div>
+        </div>
     </div>
 
     <div class="hobbies-container mt-6">
@@ -41,7 +90,7 @@ import Card from './Card.astro';
         <div class="hobbie-list grid grid-cols-3 gap-4">
             <Card title="Reading" imageUrl="/images/hobbies/reading.svg"/>
             <Card title="Photography" imageUrl="/images/hobbies/polaroid.svg"/>
-            <Card title="Coding" imageUrl="/images/hobbies/coding.svg"/>
+            <Card title="Herbal Tea & Peace" imageUrl="/images/hobbies/coding.svg"/>
         </div>
     </div>
 
@@ -103,7 +152,9 @@ import Card from './Card.astro';
         margin-bottom: 0.8rem;
     }
     .about-story,
-    .about-highlights {
+    .about-highlights,
+    .book-card,
+    .cert-pill {
         background: color-mix(in srgb, var(--color-secondary) 85%, transparent);
         border: 1px solid var(--color-highlight-medium);
         border-radius: 14px;
@@ -149,6 +200,62 @@ import Card from './Card.astro';
         border-radius: 999px;
         padding: 0.35rem 0.7rem;
         font-size: 0.8rem;
+    }
+    .books-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+    }
+    .book-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+    .book-year,
+    .book-tag {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        background-color: var(--color-overlay);
+        border: 1px solid var(--color-highlight-medium);
+        color: var(--color-subtle);
+    }
+    .book-card h4 {
+        margin: 0.3rem 0;
+        font-size: 1.05rem;
+        line-height: 1.35;
+    }
+    .book-author {
+        font-size: 0.85rem;
+        color: var(--color-subtle);
+        margin: 0 0 0.6rem 0;
+        font-style: italic;
+    }
+    .book-desc {
+        font-size: 0.92rem;
+        line-height: 1.55;
+        color: var(--color-text);
+        margin: 0;
+    }
+    .certs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.8rem;
+    }
+    .cert-pill {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        text-align: center;
+    }
+    .cert-title {
+        font-weight: bold;
+        font-size: 0.95rem;
+    }
+    .cert-issuer {
+        font-size: 0.8rem;
+        color: var(--color-subtle);
     }
     .section-title {
         font-size: 1.3rem;

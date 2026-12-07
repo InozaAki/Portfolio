@@ -7,34 +7,41 @@
 
     <div class="focus-grid">
         <article class="focus-card">
-            <h3>Backend</h3>
+            <h3>Backend & Architecture</h3>
             <ul>
-                <li>Spring Boot systems</li>
-                <li>REST API development</li>
-                <li>Microservices</li>
+                <li>Spring Boot & Spring Modulith</li>
+                <li>Event-driven domain boundaries</li>
+                <li>REST APIs & Microservices</li>
             </ul>
         </article>
 
         <article class="focus-card">
-            <h3>Integrations</h3>
+            <h3>Integrations & Infra</h3>
             <ul>
-                <li>PayPal</li>
-                <li>Stripe</li>
-                <li>Internal tooling</li>
+                <li>PayPal & Stripe payment flows</li>
+                <li>Dockerized deployments</li>
+                <li>External supplier & shipping APIs</li>
             </ul>
         </article>
 
         <article class="focus-card">
             <h3>Engineering Focus</h3>
             <ul>
-                <li>Modular design</li>
-                <li>Scalable architectures</li>
+                <li>Safe refactoring & clean design</li>
+                <li>Security & data privacy hardening</li>
                 <li>Maintenance-first decisions</li>
             </ul>
         </article>
     </div>
 
-    <p class="project-note">A quiet place where ideas take form.</p>
+    <div class="client-review-banner">
+        <span class="status-dot" aria-hidden="true"></span>
+        <p>
+            <strong>Client Case Studies in Review:</strong> Several production backends and management platforms are currently undergoing client review and will be showcased here once approved.
+        </p>
+    </div>
+
+    <p class="project-note">Perfection isn't built in a rush—it's modularized, tested, and proven over time.</p>
 
 </div>
 
@@ -47,6 +54,8 @@
         flex-direction: column;
         gap: 1rem;
         justify-content: center;
+        max-width: 1000px;
+        margin: 0 auto;
     }
     .projects-container h2 {
         font-size: 2rem;
@@ -57,6 +66,7 @@
         max-width: 65ch;
         margin: 0 auto;
         color: var(--color-subtle);
+        text-align: center;
     }
     .focus-grid {
         display: grid;
@@ -81,9 +91,34 @@
         color: var(--color-subtle);
         line-height: 1.7;
     }
+    .client-review-banner {
+        margin-top: 0.5rem;
+        background-color: color-mix(in srgb, var(--color-overlay) 70%, transparent);
+        border: 1px dashed var(--color-highlight-light);
+        border-radius: 12px;
+        padding: 0.9rem 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.92rem;
+        color: var(--color-text);
+    }
+    .client-review-banner p {
+        margin: 0;
+        line-height: 1.5;
+    }
+    .status-dot {
+        width: 10px;
+        height: 10px;
+        min-width: 10px;
+        border-radius: 50%;
+        background-color: var(--color-highlight-light);
+        box-shadow: 0 0 8px var(--color-highlight-light);
+    }
     .project-note {
         text-align: center;
         color: var(--color-subtle);
-        margin-top: 1rem;
+        margin-top: 0.5rem;
+        font-style: italic;
     }
 </style>
