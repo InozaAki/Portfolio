@@ -1,25 +1,33 @@
 ---
-import {Image} from "astro:assets";
+import { Image } from "astro:assets";
 const { title, imageUrl } = Astro.props;
 ---
 
 <div class="card-container shadow-lg h-full">
-    <div class="card-content flex flex-col items-center justify-center p-2 h-full">
-        <Image src={imageUrl} loading={"lazy"} alt={title} width={50} height={50} class="card-image"/>
-        <h3 class="card-title text-lg font-bold mt-2">{title}</h3>
+    <div class="card-content flex flex-col items-center justify-center p-4 h-full">
+        <Image src={imageUrl} loading={"lazy"} alt={title} width={48} height={48} class="card-image"/>
+        <h3 class="card-title text-base font-bold mt-2">{title}</h3>
     </div>
 </div>
 
 <style>
     .card-container {
         width: 100%;
-        background-color: var(--color-secondary);
-        border-radius: 8px;
+        background-color: color-mix(in srgb, var(--color-secondary) 88%, transparent);
+        border: 1px solid var(--color-highlight-medium);
+        border-radius: 12px;
+        transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .card-container:hover {
+        transform: translateY(-3px);
+        border-color: var(--color-highlight-light);
+        background-color: color-mix(in srgb, var(--color-overlay) 75%, transparent);
     }
     .card-title {
         text-align: center;
+        color: var(--color-text);
     }
-    .card-image{
+    .card-image {
         object-fit: contain;
     }
 </style>
